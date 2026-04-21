@@ -1,0 +1,66 @@
+# ============================================================
+#  .htaccess  –  El Barril – Seguridad Apache
+# ============================================================
+
+# ── Versión PHP mínima recomendada: 7.4+ ─────────────────────
+
+# Ocultar listado de directorios
+Options -Indexes
+
+# Seguir enlaces simbólicos
+Options +FollowSymLinks
+
+# Charset por defecto
+AddDefaultCharset UTF-8
+
+# ── Proteger archivos sensibles ──────────────────────────────
+<FilesMatch "(\.sql|\.md|composer\.json|composer\.lock|package\.json|\.env)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# ── Bloquear acceso directo a carpeta config/ ────────────────
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Bloquear acceso a /config/ directamente
+    RewriteRule ^config/ - [F,L]
+
+    # Forzar HTTPS en producción (descomentar en servidor real)
+    # RewriteCond %{HTTPS} off
+    # RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+# ── Cabeceras de seguridad ────────────────────────────────────
+<IfModule mod_headers.c>
+    # Previene clickjacking
+    Header always set X-Frame-Options "SAMEORIGIN"
+    # Previene MIME sniffing
+    Header always set X-Content-Type-Options "nosniff"
+    # XSS Protection (legacy browsers)
+    Header always set X-XSS-Protection "1; mode=block"
+    # No enviar Referer a sitios externos
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# ── Caché para assets estáticos ──────────────────────────────
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css             "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+    ExpiresByType image/png            "access plus 1 month"
+    ExpiresByType image/jpg            "access plus 1 month"
+    ExpiresByType image/svg+xml        "access plus 1 month"
+</IfModule>
+
+# ── Comprimir respuestas ─────────────────────────────────────
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css application/javascript
+</IfModule>
+
+# ── Bloquear user-agents maliciosos comunes ───────────────────
+<IfModule mod_rewrite.c>
+    RewriteCond %{HTTP_USER_AGENT} (libwww-perl|wget|python|nikto|scan|sqlin) [NC,OR]
+    RewriteCond %{HTTP_USER_AGENT} (<|>|'|%0A|%0D|%27|%3C|%3E|%00) [NC]
+    RewriteRule .* - [F,L]
+</IfModule>
