@@ -1,0 +1,56 @@
+cat > docker-compose.yml << 'EOF'
+version: '3.8'
+
+services:
+
+  app:
+    build: .
+    container_name: licoreria_app
+    ports:
+      - "80:80"
+    volumes:
+      - .:/var/www/html
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db
+      DB_NAME: licoreria_db
+      DB_USER: licoreria_user
+      DB_PASS: licoreria_pass
+    restart: unless-stopped
+
+  db:
+    image: mysql:8.0
+    container_name: licoreria_db
+    environment:
+      MYSQL_ROOT_PASSWORD: root_pass
+      MYSQL_DATABASE: licoreria_db
+      MYSQL_USER: licoreria_user
+      MYSQL_PASSWORD: licoreria_pass
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./sql/licoreria.sql:/docker-entrypoint-initdb.d/licoreria.sql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: licoreria_pma
+    ports:
+      - "8080:80"
+    environment:
+      PMA_HOST: db
+      PMA_USER: licoreria_user
+      PMA_PASSWORD: licoreria_pass
+    depends_on:
+      - db
+    restart: unless-stopped
+
+volumes:
+  db_data:
+EOF
