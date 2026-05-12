@@ -1,5 +1,5 @@
-# 🍾 El Barril – Licorería Premium  
-**Sistema de Información Web (SIW) · PHP + MySQL + Bootstrap 5**
+#  El Barril – Licorería Premium  
+**Pgina web · PHP + MySQL + Bootstrap 5**
 
 ---
 
@@ -10,7 +10,7 @@ Incluye catálogo de 35 productos, carrito de compras, sesiones de usuario, pane
 
 ---
 
-## Stack Tecnológico
+## Stack 
 
 | Capa | Tecnología |
 |------|-----------|
@@ -168,45 +168,45 @@ rol (cliente/admin) ─────────────────
 ## Funcionalidades Implementadas
 
 ### Catálogo de Productos
-- ✅ 35 productos con imagen, descripción, precio, fabricante y origen
-- ✅ Filtro por 8 categorías (Whiskey, Tequila, Vodka, Ron, Gin, Vino, Cerveza, Brandy)
-- ✅ Búsqueda en tiempo real por nombre o fabricante
-- ✅ Ordenamiento por nombre y precio
-- ✅ Paginación (12 por página)
-- ✅ Página de detalle con productos relacionados
+- 35 productos con imagen, descripción, precio, fabricante y origen
+- Filtro por 8 categorías (Whiskey, Tequila, Vodka, Ron, Gin, Vino, Cerveza, Brandy)
+- Búsqueda en tiempo real por nombre o fabricante
+- Ordenamiento por nombre y precio
+- Paginación (12 por página)
+- Página de detalle con productos relacionados
 
 ### Sesión de Usuario
-- ✅ Registro con validación completa (incluyendo verificación de mayoría de edad +18)
-- ✅ Login con bcrypt + PDO prepared statements
-- ✅ Sesión persistente hasta cierre explícito
-- ✅ `session_regenerate_id()` para prevenir session fixation
-- ✅ Roles: `cliente` y `admin`
+- Registro con validación completa (incluyendo verificación de mayoría de edad +18)
+- Login con bcrypt + PDO prepared statements
+- Sesión persistente hasta cierre explícito
+- `session_regenerate_id()` para prevenir session fixation
+- Roles: `cliente` y `admin`
 
 ### Carrito de Compras
-- ✅ Agregar productos (con verificación de stock)
-- ✅ Modificar cantidad desde el carrito (AJAX, sin recargar)
-- ✅ Eliminar ítems (AJAX)
-- ✅ Badge con conteo en navbar
-- ✅ Persistencia en base de datos por usuario
+- Agregar productos (con verificación de stock)
+- Modificar cantidad desde el carrito (AJAX, sin recargar)
+- Eliminar ítems (AJAX)
+- Badge con conteo en navbar
+- Persistencia en base de datos por usuario
 
 ### Finalizar Compra
-- ✅ Revisión del pedido antes de confirmar
-- ✅ Transacción SQL atómica: inserta historial + actualiza stock + vacía carrito
-- ✅ Rollback automático en caso de error
+- Revisión del pedido antes de confirmar
+- Transacción SQL atómica: inserta historial + actualiza stock + vacía carrito
+- Rollback automático en caso de error
 
 ### Panel de Administración (`/admin/index.php`)
-- ✅ Dashboard con estadísticas (productos, usuarios, ventas, ingresos)
-- ✅ Listado de todos los productos con edición y desactivación
-- ✅ Formulario para agregar nuevos productos con preview de imagen
-- ✅ Historial de todas las compras con detalle por pedido
-- ✅ Listado de usuarios registrados
-- ✅ Protegido por rol `admin`
+- Dashboard con estadísticas (productos, usuarios, ventas, ingresos)
+- Listado de todos los productos con edición y desactivación
+- Formulario para agregar nuevos productos con preview de imagen
+- Historial de todas las compras con detalle por pedido
+- Listado de usuarios registrados
+- Protegido por rol `admin`
 
 ### Diseño Responsivo
-- ✅ Bootstrap 5.3 en todos los elementos
-- ✅ Navbar colapsable en móvil
-- ✅ Grid responsivo del catálogo (2 → 4 → 5 columnas)
-- ✅ Carrito y checkout adaptados a móvil
+- Bootstrap 5.3 en todos los elementos
+- Navbar colapsable en móvil
+- Grid responsivo del catálogo (2 → 4 → 5 columnas)
+- Carrito y checkout adaptados a móvil
 
 ---
 
@@ -250,4 +250,4 @@ git push -u origin main
 
 ---
 
-*El Barril – SIW Proyecto Final · PHP + MySQL + Bootstrap 5*
+*El Barril – Proyecto Final · PHP + MySQL + Bootstrap 5*
